@@ -1,0 +1,192 @@
+{
+  "rows": 8484,
+  "trips": 912,
+  "train_rows": 6664,
+  "test_rows": 1820,
+  "xgb_params": {
+    "colsample_bytree": 0.8584,
+    "learning_rate": 0.0371,
+    "max_depth": 4,
+    "min_child_weight": 13,
+    "n_estimators": 514,
+    "subsample": 0.7911
+  },
+  "xgb_cv_mae": 0.3211473524570465,
+  "models": {
+    "Ridge": {
+      "persistence_mae": 0.5729670346765727,
+      "mae": 0.44944185169123707,
+      "improvement_pct": 21.558858119480284,
+      "ci_low": 15.53753551932631,
+      "ci_high": 27.1976047356111,
+      "rows": 1820
+    },
+    "XGBoost": {
+      "persistence_mae": 0.5729670346765727,
+      "mae": 0.3163323402404785,
+      "improvement_pct": 44.79047775268555,
+      "ci_low": 38.14708604812622,
+      "ci_high": 50.56790561676026,
+      "rows": 1820
+    },
+    "LSTM autoencoder": {
+      "persistence_mae": 0.5729670346765727,
+      "mae": 0.3173038065433502,
+      "improvement_pct": 44.62092971801758,
+      "ci_low": 38.92596645355225,
+      "ci_high": 50.054692554473874,
+      "rows": 1820
+    }
+  },
+  "by_reading_age": [
+    {
+      "age": "up to 1 min",
+      "persistence_mae": 0.34929797493862846,
+      "mae": 0.23372846841812134,
+      "improvement_pct": 33.08622360229492,
+      "ci_low": 13.892500877380371,
+      "ci_high": 46.89094581604004,
+      "rows": 641
+    },
+    {
+      "age": "1 to 5 min",
+      "persistence_mae": 0.5495289379923853,
+      "mae": 0.31305715441703796,
+      "improvement_pct": 43.0317268371582,
+      "ci_low": 34.35092363357544,
+      "ci_high": 50.28008041381835,
+      "rows": 743
+    },
+    {
+      "age": "5 to 10 min",
+      "persistence_mae": 0.9417431198333929,
+      "mae": 0.4433564841747284,
+      "improvement_pct": 52.92171096801758,
+      "ci_low": 46.03557987213135,
+      "ci_high": 58.99495449066161,
+      "rows": 436
+    }
+  ],
+  "unseen_cars": [
+    {
+      "car": "CUP1",
+      "persistence_mae": 0.4522727295079014,
+      "mae": 0.3029037415981293,
+      "improvement_pct": 33.02630615234375,
+      "ci_low": 16.16414999961853,
+      "ci_high": 42.69387302398681,
+      "rows": 660,
+      "ridge_mae": 0.477948526798275
+    },
+    {
+      "car": "CUP2",
+      "persistence_mae": 0.5586956559315972,
+      "mae": 0.272297203540802,
+      "improvement_pct": 51.26197814941406,
+      "ci_low": 41.24084339141846,
+      "ci_high": 58.321974372863764,
+      "rows": 230,
+      "ridge_mae": 0.3453958492067133
+    },
+    {
+      "car": "CUP3",
+      "persistence_mae": 0.5328125024680048,
+      "mae": 0.2489994764328003,
+      "improvement_pct": 53.26695251464844,
+      "ci_low": 25.259658765792846,
+      "ci_high": 68.0416118621826,
+      "rows": 64,
+      "ridge_mae": 0.3005922300560257
+    },
+    {
+      "car": "CUP4",
+      "persistence_mae": 0.3879725117095557,
+      "mae": 0.23162755370140076,
+      "improvement_pct": 40.297950744628906,
+      "ci_low": 24.087426567077635,
+      "ci_high": 54.245365619659424,
+      "rows": 291,
+      "ridge_mae": 0.3614434835395583
+    },
+    {
+      "car": "CUP5",
+      "persistence_mae": 0.3451827275891637,
+      "mae": 0.3259207010269165,
+      "improvement_pct": 5.580246448516846,
+      "ci_low": -33.030907249450685,
+      "ci_high": 33.094905662536604,
+      "rows": 301,
+      "ridge_mae": 0.4336641454580552
+    },
+    {
+      "car": "ID1",
+      "persistence_mae": 0.7531261588844753,
+      "mae": 0.44118252396583557,
+      "improvement_pct": 41.41983413696289,
+      "ci_low": 36.00336618423462,
+      "ci_high": 46.51814317703247,
+      "rows": 2703,
+      "ridge_mae": 0.6117319317691668
+    },
+    {
+      "car": "ID2",
+      "persistence_mae": 0.4532349499032658,
+      "mae": 0.29801419377326965,
+      "improvement_pct": 34.247310638427734,
+      "ci_low": 26.304751873016357,
+      "ci_high": 40.31938190460205,
+      "rows": 4235,
+      "ridge_mae": 0.4378242049173395
+    },
+    {
+      "car": "All cars",
+      "persistence_mae": 0.5460926478918341,
+      "mae": 0.3416540324687958,
+      "improvement_pct": 37.436622619628906,
+      "ci_low": 33.436775875091556,
+      "ci_high": 40.97812929153442,
+      "rows": 8484,
+      "ridge_mae": 0.49004418394835775
+    }
+  ],
+  "intervals": {
+    "target": 0.9,
+    "coverage": 0.9274725274725275,
+    "coverage_before_calibration": 0.8565934065934065,
+    "median_width": 1.4749674797058105,
+    "coverage_by_car": {
+      "CUP1": 0.911,
+      "CUP2": 0.875,
+      "CUP3": 1.0,
+      "CUP4": 1.0,
+      "CUP5": 1.0,
+      "ID1": 0.881,
+      "ID2": 0.95
+    }
+  },
+  "alarm": {
+    "event_share": 0.11758241758241758,
+    "Speed rule": {
+      "pr_auc": 0.4765371176710953,
+      "precision": 0.4560260586319218,
+      "recall": 0.6542056074766355,
+      "cutoff": 127.6025619506836,
+      "episodes": 89,
+      "episodes_caught": 59,
+      "alarm_episodes": 131,
+      "false_alarm_episodes": 72,
+      "hours_scored": 15.166666666666666
+    },
+    "XGBoost forecast": {
+      "pr_auc": 0.6946023508093484,
+      "precision": 0.5275080906148867,
+      "recall": 0.7616822429906542,
+      "cutoff": 0.6791024208068848,
+      "episodes": 89,
+      "episodes_caught": 72,
+      "alarm_episodes": 147,
+      "false_alarm_episodes": 75,
+      "hours_scored": 15.166666666666666
+    }
+  }
+}

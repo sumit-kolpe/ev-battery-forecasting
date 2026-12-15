@@ -1,0 +1,2 @@
+# only needed to retrain the LSTM comparison
+torch>=2.3
