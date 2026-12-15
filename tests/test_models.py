@@ -7,6 +7,7 @@ import pytest
 from evbattery.evaluate import cluster_bootstrap, latest_share, shuffle_within, trip_start
 from evbattery.features import THERMAL_FEATURES, energy_table, thermal_table
 from evbattery.pipeline import DATA, ROOT
+from evbattery.tesla import load_drives, number, penalty
 from evbattery.thermal import alarm_report, conformal_intervals, improvement, unseen_cars, xgb
 
 
@@ -90,3 +91,16 @@ def test_bootstrap_and_shuffle_respect_groups():
     assert low == high == 4
     out = shuffle_within(np.array([1, 2, 10, 20]), groups, np.random.default_rng(0))
     assert set(out[:2]) == {1, 2} and set(out[2:]) == {10, 20}
+
+
+def test_tesla_units_are_parsed_and_filtered():
+    assert number(pd.Series(["215 Wh/km", "-3.1 °C", "n/a"])).tolist()[:2] == [215.0, -3.1]
+    drives, raw = load_drives()
+    assert (raw, len(drives)) == (2711, 1089)
+    assert drives.km.min() >= 5 and drives.energy.between(80, 500).all()
+
+
+def test_penalty_compares_the_two_bands():
+    d = pd.DataFrame({"temp": [-5.0] * 20 + [18.0] * 20, "energy": [150.0] * 20 + [100.0] * 20,
+                      "start": pd.date_range("2022-01-01", periods=40, freq="7D")})
+    assert penalty(d, "temp", (-50, 0), (15, 20)) == pytest.approx([50, 50, 50])

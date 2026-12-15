@@ -25,7 +25,7 @@ def cluster_bootstrap(statistic, groups, n_boot: int = 2000, seed: int = 0) -> t
     rng = np.random.default_rng(seed)
     draws = [statistic(np.concatenate([members[k] for k in rng.integers(0, len(names), len(names))]))
              for _ in range(n_boot)]
-    low, high = np.percentile(draws, [2.5, 97.5])
+    low, high = np.nanpercentile(draws, [2.5, 97.5])
     return float(low), float(high)
 
 

@@ -23,5 +23,6 @@ jobs:
       - name: Run both experiments end to end
         run: |
           python -m evbattery.energy
+          python -m evbattery.tesla
           python -m evbattery.thermal
           python -m evbattery.figures

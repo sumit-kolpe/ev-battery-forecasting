@@ -92,11 +92,26 @@ def plot_energy_temperature():
     return fig
 
 
+def plot_tesla():
+    r = results("tesla")
+    fig, ax = plt.subplots(figsize=(8.5, 4))
+    for key, label, color in [("fleet", "ID.3 and CUPRA Born", BLUE), ("tesla", "Tesla Model 3", ORANGE)]:
+        band = r[key]["by_temperature"]
+        ax.plot(list(band), list(band.values()), color=color, lw=2, marker="o", label=label)
+    ax.axhline(100, color=INK, lw=1)
+    ax.set_title("Cold weather raises energy use on both fleets")
+    ax.set_xlabel("Outside temperature (°C)")
+    ax.set_ylabel("Median energy per km (15 to 20 °C = 100)")
+    ax.grid(axis="y", color=GRID)
+    ax.legend(frameon=False, loc="upper right")
+    return fig
+
+
 def main():
     plt.switch_backend("Agg")
     (REPORTS / "figures").mkdir(exist_ok=True)
     for name, plot in {"unseen_cars": plot_unseen_cars, "reading_age": plot_reading_age, "example_trip": plot_example_trip,
-                       "energy_temperature": plot_energy_temperature}.items():
+                       "energy_temperature": plot_energy_temperature, "tesla_comparison": plot_tesla}.items():
         fig = plot()
         fig.savefig(REPORTS / "figures" / f"{name}.png")
         plt.close(fig)
