@@ -1,0 +1,68 @@
+{
+  "raw_readings": 98061214,
+  "rows_10s": 911145,
+  "driving_rows": 290380,
+  "trips": 2389,
+  "invalid": {
+    "speed": {
+      "zeros": 0,
+      "out_of_range": 132
+    },
+    "soc": {
+      "zeros": 30,
+      "out_of_range": 1
+    },
+    "hv_voltage": {
+      "zeros": 2,
+      "out_of_range": 10
+    },
+    "hv_aux_power": {
+      "zeros": 0,
+      "out_of_range": 4
+    },
+    "ambient_temp": {
+      "zeros": 0,
+      "out_of_range": 0
+    },
+    "interior_temp": {
+      "zeros": 0,
+      "out_of_range": 0
+    },
+    "bat_temp": {
+      "zeros": 18,
+      "out_of_range": 0
+    },
+    "bat_temp_min": {
+      "zeros": 4723,
+      "out_of_range": 0
+    },
+    "bat_inlet_temp": {
+      "zeros": 20948,
+      "out_of_range": 7170
+    },
+    "bat_outlet_temp": {
+      "zeros": 21680,
+      "out_of_range": 7108
+    },
+    "coolant_temp": {
+      "zeros": 0,
+      "out_of_range": 0
+    },
+    "motor_temp": {
+      "zeros": 0,
+      "out_of_range": 0
+    },
+    "rotor_temp": {
+      "zeros": 0,
+      "out_of_range": 0
+    }
+  },
+  "spikes": {
+    "bat_inlet_temp": 19937,
+    "bat_outlet_temp": 21021,
+    "coolant_temp": 3669,
+    "motor_temp": 3636,
+    "rotor_temp": 4079,
+    "ambient_temp": 1119
+  }
+}
